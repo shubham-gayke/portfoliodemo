@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (_) {}
+  </script>
+  <title>Shubham Gayke | DevOps &amp; Cloud Engineer</title>
+  <meta name="description" content="Portfolio of Shubham Gayke — DevOps Engineer and Cloud Engineer specializing in AWS, Terraform, Docker, Kubernetes, CI/CD, observability, and AI-assisted DevOps workflows.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-l: #f8fafc; --surface-l: #ffffff; --subtle-l: #f1f5f9;
+      --text-l: #0f172a; --muted-l: #475569; --border-l: #e2e8f0; --border-strong-l: #64748b;
+      --accent-l: #0f766e; --accent-hover-l: #115e59; --accent-soft-l: #ccfbf1; --accent-soft-text-l: #115e59; --on-accent-l: #ffffff;
+      --warn-bg-l: #fef3c7; --warn-text-l: #92400e; --warn-border-l: #f59e0b; --danger-l: #b91c1c;
+      --shadow-sm-l: 0 1px 2px rgba(15,23,42,.05), 0 1px 3px rgba(15,23,42,.04);
+      --shadow-md-l: 0 12px 26px -6px rgba(15,23,42,.08), 0 4px 10px -4px rgba(15,23,42,.04);
+      --nav-bg-l: rgba(248,250,252,.86); --dot-l: rgba(15,23,42,.07);
+
+      --bg-d: #0b1120; --surface-d: #111827; --subtle-d: #1e293b;
+      --text-d: #f1f5f9; --muted-d: #94a3b8; --border-d: #1e293b; --border-strong-d: #64748b;
+      --accent-d: #2dd4bf; --accent-hover-d: #5eead4; --accent-soft-d: rgba(45,212,191,.12); --accent-soft-text-d: #5eead4; --on-accent-d: #042f2e;
+      --warn-bg-d: rgba(245,158,11,.14); --warn-text-d: #fcd34d; --warn-border-d: #d97706; --danger-d: #f87171;
+      --shadow-sm-d: 0 1px 2px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25);
+      --shadow-md-d: 0 14px 30px -6px rgba(0,0,0,.5), 0 6px 14px -4px rgba(0,0,0,.35);
+      --nav-bg-d: rgba(11,17,32,.84); --dot-d: rgba(148,163,184,.09);
+
+      --bg: var(--bg-l); --surface: var(--surface-l); --subtle: var(--subtle-l);
+      --text: var(--text-l); --muted: var(--muted-l); --border: var(--border-l); --border-strong: var(--border-strong-l);
+      --accent: var(--accent-l); --accent-hover: var(--accent-hover-l); --accent-soft: var(--accent-soft-l); --accent-soft-text: var(--accent-soft-text-l); --on-accent: var(--on-accent-l);
+      --warn-bg: var(--warn-bg-l); --warn-text: var(--warn-text-l); --warn-border: var(--warn-border-l); --danger: var(--danger-l);
+      --shadow-sm: var(--shadow-sm-l); --shadow-md: var(--shadow-md-l); --nav-bg: var(--nav-bg-l); --dot: var(--dot-l);
+
+      --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 8px; --radius-md: 14px; --header-h: 4.5rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-d); --surface: var(--surface-d); --subtle: var(--subtle-d);
+        --text: var(--text-d); --muted: var(--muted-d); --border: var(--border-d); --border-strong: var(--border-strong-d);
+        --accent: var(--accent-d); --accent-hover: var(--accent-hover-d); --accent-soft: var(--accent-soft-d); --accent-soft-text: var(--accent-soft-text-d); --on-accent: var(--on-accent-d);
+        --warn-bg: var(--warn-bg-d); --warn-text: var(--warn-text-d); --warn-border: var(--warn-border-d); --danger: var(--danger-d);
+        --shadow-sm: var(--shadow-sm-d); --shadow-md: var(--shadow-md-d); --nav-bg: var(--nav-bg-d); --dot: var(--dot-d);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+      --bg: var(--bg-d); --surface: var(--surface-d); --subtle: var(--subtle-d);
+      --text: var(--text-d); --muted: var(--muted-d); --border: var(--border-d); --border-strong: var(--border-strong-d);
+      --accent: var(--accent-d); --accent-hover: var(--accent-hover-d); --accent-soft: var(--accent-soft-d); --accent-soft-text: var(--accent-soft-text-d); --on-accent: var(--on-accent-d);
+      --warn-bg: var(--warn-bg-d); --warn-text: var(--warn-text-d); --warn-border: var(--warn-border-d); --danger: var(--danger-d);
+      --shadow-sm: var(--shadow-sm-d); --shadow-md: var(--shadow-md-d); --nav-bg: var(--nav-bg-d); --dot: var(--dot-d);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+      --bg: var(--bg-l); --surface: var(--surface-l); --subtle: var(--subtle-l);
+      --text: var(--text-l); --muted: var(--muted-l); --border: var(--border-l); --border-strong: var(--border-strong-l);
+      --accent: var(--accent-l); --accent-hover: var(--accent-hover-l); --accent-soft: var(--accent-soft-l); --accent-soft-text: var(--accent-soft-text-l); --on-accent: var(--on-accent-l);
+      --warn-bg: var(--warn-bg-l); --warn-text: var(--warn-text-l); --warn-border: var(--warn-border-l); --danger: var(--danger-l);
+      --shadow-sm: var(--shadow-sm-l); --shadow-md: var(--shadow-md-l); --nav-bg: var(--nav-bg-l); --dot: var(--dot-l);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-l), var(--bg-d)); --surface: light-dark(var(--surface-l), var(--surface-d)); --subtle: light-dark(var(--subtle-l), var(--subtle-d));
+        --text: light-dark(var(--text-l), var(--text-d)); --muted: light-dark(var(--muted-l), var(--muted-d)); --border: light-dark(var(--border-l), var(--border-d)); --border-strong: light-dark(var(--border-strong-l), var(--border-strong-d));
+        --accent: light-dark(var(--accent-l), var(--accent-d)); --accent-hover: light-dark(var(--accent-hover-l), var(--accent-hover-d)); --accent-soft: light-dark(var(--accent-soft-l), var(--accent-soft-d)); --accent-soft-text: light-dark(var(--accent-soft-text-l), var(--accent-soft-text-d)); --on-accent: light-dark(var(--on-accent-l), var(--on-accent-d));
+        --warn-bg: light-dark(var(--warn-bg-l), var(--warn-bg-d)); --warn-text: light-dark(var(--warn-text-l), var(--warn-text-d)); --warn-border: light-dark(var(--warn-border-l), var(--warn-border-d)); --danger: light-dark(var(--danger-l), var(--danger-d));
+        --shadow-sm: light-dark(var(--shadow-sm-l), var(--shadow-sm-d)); --shadow-md: light-dark(var(--shadow-md-l), var(--shadow-md-d)); --nav-bg: light-dark(var(--nav-bg-l), var(--nav-bg-d)); --dot: light-dark(var(--dot-l), var(--dot-d));
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1.5rem); accent-color: var(--accent); scrollbar-color: var(--border-strong) var(--bg); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; font-family: var(--font-body); font-size: 1rem; line-height: 1.65; color: var(--text); background-color: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--text); line-height: 1.2; margin-top: 0; letter-spacing: -0.02em; }
+    p { margin-top: 0; }
+    a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    :where(a, button, input, textarea, [tabindex]):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
+      width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed; top: .75rem; left: .75rem; z-index: 1000; padding: .75rem 1.25rem;
+      background: var(--accent); color: var(--on-accent); font-weight: 600; border-radius: var(--radius-sm); text-decoration: none; box-shadow: var(--shadow-md);
+    }
+
+    .container { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: clamp(1.125rem, 3.5vw, 2rem); }
+    .section { padding-block: clamp(3.75rem, 7vw, 5.5rem); border-top: 1px solid var(--border); }
+    .section--hero { border-top: 0; padding-block: clamp(4.25rem, 8vw, 6.75rem) clamp(3.75rem, 7vw, 5.25rem); background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px); background-size: 26px 26px; }
+    .section-header { margin-bottom: clamp(1.85rem, 4vw, 2.75rem); max-width: 42rem; }
+    .section-eyebrow { display: inline-flex; align-items: center; gap: .45rem; font-family: var(--font-mono); font-size: .8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: .55rem; }
+    .section-title { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin-bottom: .6rem; }
+    .section-subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 0; }
+    .icon { width: 1.05em; height: 1.05em; flex-shrink: 0; vertical-align: -0.15em; }
+
+    /* Sticky Navbar */
+    .site-header { position: sticky; top: 0; z-index: 100; height: var(--header-h); background-color: var(--nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); transition: box-shadow .2s ease; }
+    .site-header.is-scrolled { box-shadow: var(--shadow-sm); }
+    .nav-bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; color: var(--text); text-decoration: none; min-height: 44px; }
+    .brand-mark { display: inline-grid; place-items: center; width: 2.15rem; height: 2.15rem; border-radius: 9px; background-color: var(--accent); color: var(--on-accent); font-family: var(--font-mono); font-size: .875rem; font-weight: 600; }
+    .nav-links { display: none; align-items: center; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { display: inline-flex; align-items: center; min-height: 40px; padding: .4rem .75rem; border-radius: var(--radius-sm); color: var(--muted); font-size: .925rem; font-weight: 500; text-decoration: none; transition: color .15s ease, background-color .15s ease; }
+    .nav-links a:hover { color: var(--text); background-color: var(--subtle); }
+    .nav-links a[aria-current="location"] { color: var(--accent); background-color: var(--accent-soft); font-weight: 600; }
+    .nav-actions { display: flex; align-items: center; gap: .5rem; }
+
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-width: 44px; min-height: 44px; padding: .5rem .75rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background-color: var(--surface); color: var(--text); font-family: var(--font-body); font-size: .875rem; font-weight: 500; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+    .icon-btn:hover { background-color: var(--subtle); border-color: var(--border-strong); }
+    .theme-toggle .theme-state--to-light { display: none; }
+    .theme-toggle .theme-state--to-dark { display: inline-flex; align-items: center; gap: .4rem; }
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-state--to-light { display: inline-flex; align-items: center; gap: .4rem; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-state--to-dark { display: none; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-state--to-light { display: inline-flex; align-items: center; gap: .4rem; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-state--to-dark { display: none; }
+
+    .mobile-drawer { display: none; position: fixed; inset-block-start: var(--header-h); inset-inline: 0; background-color: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem clamp(1.125rem, 3.5vw, 2rem) 1.5rem; box-shadow: var(--shadow-md); z-index: 99; }
+    .mobile-drawer.is-open { display: block; }
+    .mobile-drawer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+    .mobile-drawer a { display: flex; align-items: center; min-height: 44px; padding: .5rem .75rem; border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font-weight: 500; }
+    .mobile-drawer a[aria-current="location"] { color: var(--accent); background-color: var(--accent-soft); font-weight: 600; }
+    @media (min-width: 900px) { .nav-links { display: flex; } .menu-toggle, .mobile-drawer { display: none !important; } }
+
+    /* Buttons, Badges & Placeholders */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 46px; padding: .7rem 1.35rem; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: .95rem; font-weight: 600; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease; }
+    @media (prefers-reduced-motion: no-preference) {
+      .btn { transition: transform .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease; }
+      .btn:hover { transform: translateY(-2px); }
+    }
+    .btn--primary { background-color: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-sm); }
+    .btn--primary:hover { background-color: var(--accent-hover); box-shadow: var(--shadow-md); }
+    .btn--secondary { background-color: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn--secondary:hover { background-color: var(--subtle); border-color: var(--accent); color: var(--accent); }
+    .btn--ghost { background-color: transparent; color: var(--text); border-color: var(--border); }
+    .btn--ghost:hover { background-color: var(--subtle); border-color: var(--border-strong); }
+    .btn--sm { min-height: 40px; padding: .45rem .95rem; font-size: .875rem; }
+
+    .badge { display: inline-flex; align-items: center; gap: .35rem; padding: .22rem .65rem; border-radius: 999px; font-family: var(--font-mono); font-size: .75rem; font-weight: 600; }
+    .badge--accent { background-color: var(--accent-soft); color: var(--accent-soft-text); border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent); }
+    .verified-pill { display: inline-flex; align-items: center; gap: .3rem; font-family: var(--font-mono); font-size: .72rem; font-weight: 600; padding: .2rem .55rem; border-radius: 999px; background-color: var(--accent-soft); color: var(--accent-soft-text); flex-shrink: 0; }
+    .placeholder-tag { display: inline-flex; align-items: center; padding: .12rem .5rem; border-radius: 6px; font-family: var(--font-mono); font-size: .75rem; font-weight: 600; background-color: var(--warn-bg); color: var(--warn-text); border: 1px dashed var(--warn-border); }
+
+    /* Hero */
+    .hero-card { max-width: 52rem; }
+    .hero-status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .55rem; padding: .4rem .85rem; margin-bottom: 1.4rem; border-radius: 999px; background-color: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); font-size: .875rem; color: var(--muted); }
+    .status-dot { width: .55rem; height: .55rem; border-radius: 50%; background-color: var(--accent); }
+    @media (prefers-reduced-motion: no-preference) {
+      .status-dot { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 45%, transparent); animation: pulse-ring 2.4s infinite; }
+      @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 50%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+    }
+    .hero-name { font-size: clamp(2.4rem, 5.5vw, 3.85rem); font-weight: 700; margin-bottom: .5rem; letter-spacing: -0.03em; }
+    .hero-role { font-family: var(--font-heading); font-size: clamp(1.2rem, 2.4vw, 1.55rem); font-weight: 600; color: var(--accent); margin-bottom: 1.1rem; }
+    .hero-value { font-size: clamp(1.05rem, 1.8vw, 1.225rem); color: var(--muted); max-width: 44rem; margin-bottom: 1.9rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; margin-bottom: 2rem; }
+    .hero-meta-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding-top: 1.4rem; border-top: 1px solid var(--border); font-size: .925rem; }
+    .meta-link { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); text-decoration: none; font-weight: 500; min-height: 36px; transition: color .15s ease; }
+    .meta-link:hover { color: var(--accent); }
+
+    /* Cards & Grids */
+    .card { background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: clamp(1.35rem, 3vw, 1.85rem); box-shadow: var(--shadow-sm); transition: border-color .2s ease, box-shadow .2s ease; }
+    @media (prefers-reduced-motion: no-preference) {
+      .card--hoverable { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+      .card--hoverable:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: color-mix(in oklab, var(--accent) 45%, var(--border)); }
+    }
+    .about-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 800px) { .about-grid { grid-template-columns: 1.65fr 1fr; align-items: start; } }
+    .about-prose { font-size: 1.05rem; }
+    .about-prose p:last-child { margin-bottom: 0; }
+    .quick-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+    .quick-facts li { display: flex; align-items: flex-start; gap: .75rem; font-size: .95rem; }
+    .quick-facts-label { display: block; font-family: var(--font-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+
+    /* Skills */
+    .skills-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+    @media (min-width: 680px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
+    .skill-category-title { display: flex; align-items: center; gap: .55rem; font-size: 1.075rem; margin-bottom: 1rem; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; margin: 0; padding: 0; }
+    .chip { display: inline-flex; align-items: center; padding: .3rem .68rem; border-radius: 7px; background-color: var(--subtle); border: 1px solid var(--border); color: var(--text); font-size: .84rem; font-weight: 500; transition: border-color .15s ease, background-color .15s ease; }
+    .chip:hover { border-color: var(--accent); background-color: var(--accent-soft); color: var(--accent-soft-text); }
+
+    /* Experience Timeline */
+    .timeline { position: relative; list-style: none; margin: 0; padding: 0 0 0 2rem; }
+    .timeline::before { content: ""; position: absolute; inset-block: .5rem; inset-inline-start: .45rem; width: 2px; background: linear-gradient(to bottom, var(--accent), var(--border)); border-radius: 2px; }
+    .timeline-item { position: relative; padding-bottom: 1.5rem; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-marker { position: absolute; inset-inline-start: -2rem; top: 1.6rem; width: 1rem; height: 1rem; border-radius: 50%; background-color: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); z-index: 1; }
+    .timeline-header { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.25rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--border); }
+    @media (min-width: 720px) { .timeline-header { flex-direction: row; justify-content: space-between; align-items: flex-start; } }
+    .timeline-role-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .35rem; }
+    .timeline-role { font-size: 1.3rem; margin-bottom: 0; }
+    .timeline-company { font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: .35rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+    .timeline-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: .875rem; color: var(--muted); }
+    .timeline-meta-item { display: inline-flex; align-items: center; gap: .35rem; }
+    .timeline-dates { display: flex; flex-direction: column; gap: .25rem; }
+    @media (min-width: 720px) { .timeline-dates { align-items: flex-end; text-align: right; flex-shrink: 0; } }
+    .timeline-range { font-family: var(--font-mono); font-size: .875rem; font-weight: 600; color: var(--text); }
+    .timeline-duration { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); }
+    .achievement-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .6rem; }
+    .achievement-list li::marker { color: var(--accent); }
+
+    /* Projects */
+    .projects-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+    @media (min-width: 860px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+    .project-card { display: flex; flex-direction: column; height: 100%; }
+    .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
+    .project-title { font-size: 1.22rem; margin-bottom: 0; }
+    .project-title a { color: inherit; text-decoration: none; }
+    .project-title a:hover { color: var(--accent); text-decoration: underline; }
+    .project-summary { color: var(--muted); font-size: .96rem; margin-bottom: .95rem; }
+    .project-bullets { margin: 0 0 1.2rem; padding-left: 1.15rem; display: grid; gap: .42rem; font-size: .92rem; }
+    .project-bullets li::marker { color: var(--accent); }
+    .project-footer { margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--border); display: grid; gap: 1rem; }
+    .project-links { display: flex; flex-wrap: wrap; gap: .65rem; }
+
+    /* Education & Certifications */
+    .edu-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .edu-grid { grid-template-columns: repeat(2, 1fr); } }
+    .edu-degree { font-size: 1.15rem; margin-bottom: .45rem; }
+    .edu-score { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--font-mono); font-size: .9rem; font-weight: 600; color: var(--accent); margin-bottom: .85rem; }
+    .edu-meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .875rem; color: var(--muted); }
+
+    .certs-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .certs-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .certs-grid { grid-template-columns: repeat(3, 1fr); } }
+    .cert-card { display: flex; flex-direction: column; height: 100%; }
+    .cert-header { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; margin-bottom: .7rem; }
+    .cert-title { font-size: 1.07rem; margin-bottom: .2rem; }
+    .cert-meta { display: grid; gap: .4rem; font-size: .875rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .cert-actions { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); }
+
+    /* Contact & Form */
+    .contact-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+    @media (min-width: 860px) { .contact-grid { grid-template-columns: 1fr 1.25fr; align-items: start; } }
+    .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
+    .contact-item { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .85rem 1rem; border-radius: var(--radius-sm); background-color: var(--subtle); border: 1px solid var(--border); }
+    .contact-item-main { display: flex; align-items: center; gap: .8rem; min-width: 0; }
+    .contact-label { display: block; font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    .contact-value { font-weight: 600; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+    .contact-value:hover { color: var(--accent); text-decoration: underline; }
+
+    .form-group { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1.2rem; }
+    .form-label { font-weight: 600; font-size: .925rem; }
+    .required-mark { color: var(--danger); }
+    .form-control { width: 100%; min-height: 48px; padding: .7rem .9rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background-color: var(--bg); color: var(--text); font: inherit; font-size: max(1rem, 1em); }
+    textarea.form-control { min-height: 128px; resize: vertical; }
+    .form-control:user-invalid, .form-control[aria-invalid="true"] { border-color: var(--danger); }
+    .field-error { font-size: .84rem; font-weight: 500; color: var(--danger); }
+    .field-error:empty { display: none; }
+    .form-status { margin-top: 1rem; padding: .8rem 1rem; border-radius: var(--radius-sm); font-size: .92rem; font-weight: 500; }
+    .form-status:empty { display: none; }
+    .form-status--success { background-color: var(--accent-soft); color: var(--accent-soft-text); border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent); }
+    .form-status--info { background-color: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+
+    /* Scroll Reveal */
+    @media (prefers-reduced-motion: no-preference) {
+      .js-reveal .reveal-pending { opacity: 0; translate: 0 18px; }
+      .js-reveal [data-reveal] { transition: opacity .55s cubic-bezier(.22,1,.36,1), translate .55s cubic-bezier(.22,1,.36,1); }
+      .js-reveal .reveal-visible { opacity: 1; translate: 0 0; }
+    }
+
+    /* Footer & Forced Colors */
+    .site-footer { border-top: 1px solid var(--border); padding-block: 2.2rem; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; flex-direction: column; gap: 1rem; justify-content: space-between; align-items: flex-start; }
+    @media (min-width: 680px) { .footer-inner { flex-direction: row; align-items: center; } }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    @media (forced-colors: active) {
+      .card, .contact-item, .hero-status, .chip, .badge, .btn, .icon-btn { border: 1px solid CanvasText; }
+      .btn--primary { background-color: Highlight; color: HighlightText; }
+      .timeline::before { background: CanvasText; }
+      .timeline-marker { background: Highlight; border-color: Canvas; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="top-header">
+    <div class="container nav-bar">
+      <a href="#hero" class="brand" aria-label="Shubham Gayke home">
+        <span class="brand-mark" aria-hidden="true">SG</span>
+        <span>Shubham Gayke</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="desktop-nav">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle">
+          <span class="theme-state--to-dark">
+            <i data-lucide="moon" class="icon" aria-hidden="true"></i>
+            <span>Dark</span>
+            <span class="visually-hidden">theme (switch to dark mode)</span>
+          </span>
+          <span class="theme-state--to-light">
+            <i data-lucide="sun" class="icon" aria-hidden="true"></i>
+            <span>Light</span>
+            <span class="visually-hidden">theme (switch to light mode)</span>
+          </span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <i data-lucide="menu" class="icon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Mobile navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section--hero" id="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Pune, Maharashtra</span>
+            <span aria-hidden="true">&bull;</span>
+            <span>DevOps Intern at Matfly Solutions Private Limited</span>
+          </div>
+          <h1 class="hero-name" id="hero-heading" tabindex="-1">Shubham Gayke</h1>
+          <p class="hero-role">DevOps Engineer &amp; Cloud Engineer</p>
+          <p class="hero-value">
+            Designing and automating AWS infrastructure, Kubernetes workloads, zero-downtime CI/CD pipelines, and AI-assisted DevOps workflows.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn--primary">
+              <i data-lucide="layers" class="icon" aria-hidden="true"></i>
+              <span>View Work</span>
+            </a>
+            <button type="button" class="btn btn--secondary" id="download-resume-btn" aria-describedby="resume-placeholder-note">
+              <i data-lucide="download" class="icon" aria-hidden="true"></i>
+              <span>Download Resume</span>
+              <span class="placeholder-tag">[ADD LINK]</span>
+            </button>
+            <span id="resume-placeholder-note" class="visually-hidden">Resume download link is a placeholder until a URL is provided.</span>
+            <a href="#contact" class="btn btn--ghost">
+              <i data-lucide="mail" class="icon" aria-hidden="true"></i>
+              <span>Contact</span>
+            </a>
+          </div>
+          <div id="resume-btn-feedback" class="form-status form-status--info" role="status" aria-live="polite"></div>
+          <div class="hero-meta-links">
+            <a href="https://github.com/shubham-gayke" class="meta-link" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="github" class="icon" aria-hidden="true"></i>
+              <span>GitHub</span>
+              <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+            </a>
+            <a href="https://leetcode.com/u/Shubham_Gayke/" class="meta-link" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="code-2" class="icon" aria-hidden="true"></i>
+              <span>LeetCode</span>
+              <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+            </a>
+            <a href="mailto:shubhamgayke9860@gmail.com" class="meta-link">
+              <i data-lucide="mail" class="icon" aria-hidden="true"></i>
+              <span>shubhamgayke9860@gmail.com</span>
+            </a>
+            <span class="meta-link">
+              <i data-lucide="linkedin" class="icon" aria-hidden="true"></i>
+              <span>LinkedIn</span>
+              <span class="placeholder-tag">[ADD LINK]</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow"><i data-lucide="user" class="icon" aria-hidden="true"></i> About</span>
+          <h2 class="section-title" id="about-heading">Cloud Automation &amp; Resilient Delivery</h2>
+          <p class="section-subtitle">Infrastructure-as-Code, container orchestration, and observability across dev and staging.</p>
+        </div>
+        <div class="about-grid">
+          <div class="card about-prose" data-reveal>
+            <p>
+              I am a DevOps and Cloud Engineer with hands-on experience designing and automating AWS infrastructure using Terraform, Docker, Kubernetes, and CI/CD across development and staging environments.
+            </p>
+            <p>
+              My workflow spans CI/CD automation with Jenkins and GitHub Actions, monitoring with Prometheus and Grafana, and reliable zero-downtime deployments. I also integrate AI agents and MCP servers into DevOps workflows to automate infrastructure operations and analyze failed CI/CD pipelines.
+            </p>
+          </div>
+          <aside class="card" aria-label="Profile highlights" data-reveal>
+            <ul class="quick-facts">
+              <li><i data-lucide="map-pin" class="icon" aria-hidden="true"></i><div><span class="quick-facts-label">Location</span><strong>Pune, Maharashtra</strong></div></li>
+              <li><i data-lucide="briefcase" class="icon" aria-hidden="true"></i><div><span class="quick-facts-label">Current Role</span><strong>DevOps Intern &mdash; Matfly Solutions</strong></div></li>
+              <li><i data-lucide="graduation-cap" class="icon" aria-hidden="true"></i><div><span class="quick-facts-label">Education</span><strong>B.Tech CSE (CGPA: 9.1 / 10)</strong></div></li>
+              <li><i data-lucide="award" class="icon" aria-hidden="true"></i><div><span class="quick-facts-label">Credentials</span><strong>6 Verified Certifications &amp; Badges</strong></div></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow"><i data-lucide="cpu" class="icon" aria-hidden="true"></i> Technical Skills</span>
+          <h2 class="section-title" id="skills-heading">Core Stack &amp; Tooling</h2>
+          <p class="section-subtitle">Grouped by cloud services, DevOps tooling, networking, programming, AI workflows, and security.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="card card--hoverable" data-reveal>
+            <h3 class="skill-category-title"><i data-lucide="cloud" class="icon" aria-hidden="true"></i> AWS (Core)</h3>
+            <ul class="chip-list">
+              <li class="chip">IAM</li><li class="chip">EC2</li><li class="chip">VPC</li><li class="chip">S3</li><li class="chip">EKS</li>
+              <li class="chip">ECS</li><li class="chip">ECR</li><li class="chip">Lambda</li><li class="chip">Route 53</li><li class="chip">CloudWatch</li>
+              <li class="chip">CloudTrail</li><li class="chip">Secrets Manager</li><li class="chip">ELB</li><li class="chip">ALB</li><li class="chip">RDS</li>
+            </ul>
+          </article>
+          <article class="card card--hoverable" data-reveal>
+            <h3 class="skill-category-title"><i data-lucide="server" class="icon" aria-hidden="true"></i> AWS (Specialized)</h3>
+            <ul class="chip-list">
+              <li class="chip">CloudFormation</li><li class="chip">DynamoDB</li><li class="chip">Fargate</li><li class="chip">CloudFront</li>
+              <li class="chip">SNS/SQS</li><li class="chip">Kinesis</li><li class="chip">CodePipeline</li><li class="chip">CodeBuild</li><li class="chip">CodeDeploy</li>
+            </ul>
+          </article>
+          <article class="card card--hoverable" data-reveal>
+            <h3 class="skill-category-title"><i data-lucide="git-branch" class="icon" aria-hidden="true"></i> DevOps &amp; IaC</h3>
+            <ul class="chip-list">
+              <li class="chip">Terraform</li><li class="chip">Ansible</li><li class="chip">Docker</li><li class="chip">Kubernetes</li>
+              <li class="chip">Webhooks</li><li class="chip">Helm</li><li class="chip">Git</li><li class="chip">GitLab CI</li>
+              <li class="chip">Prometheus</li><li class="chip">Grafana</li><li class="chip">Elasticsearch</li>
+            </ul>
+          </article>
+          <article class="card card--hoverable" data-reveal>
+            <h3 class="skill-category-title"><i data-lucide="network" class="icon" aria-hidden="true"></i> Networking</h3>
+            <ul class="chip-list">
+              <li class="chip">VPN</li><li class="chip">Subnetting</li><li class="chip">DNS</li><li class="chip">Load Balancing</li>
+              <li class="chip">Firewall</li><li class="chip">Security Group</li><li class="chip">Reverse Proxy</li><li class="chip">CIDR</li>
+              <li class="chip">DHCP</li><li class="chip">NAT</li><li class="chip">TCP/IP</li><li class="chip">NGINX</li>
+            </ul>
+          </article>
+          <article class="card card--hoverable" data-reveal>
+            <h3 class="skill-category-title"><i data-lucide="terminal" class="icon" aria-hidden="true"></i> Programming, OS &amp; AI</h3>
+            <ul class="chip-list">
+              <li class="chip">Python</li><li class="chip">Bash</li><li class="chip">Linux</li><li class="chip">Java</li>
+              <li class="chip">Prompt Engineering</li><li class="chip">n8n</li><li class="chip">MCP Agents</li><li class="chip">RAG</li>
+              <li class="chip">GenAI</li><li class="chip">DevOps AI Agents</li>
+            </ul>
+          </article>
+          <article class="card card--hoverable" data-reveal>
+            <h3 class="skill-category-title"><i data-lucide="shield-check" class="icon" aria-hidden="true"></i> Database &amp; Security</h3>
+            <ul class="chip-list">
+              <li class="chip">MySQL</li><li class="chip">PostgreSQL</li><li class="chip">Aurora</li><li class="chip">MongoDB</li>
+              <li class="chip">Redis</li><li class="chip">MFA</li><li class="chip">RBAC</li><li class="chip">OAuth</li>
+              <li class="chip">JWT</li><li class="chip">TLS/SSL</li><li class="chip">Postman</li><li class="chip">RestAPI</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow"><i data-lucide="briefcase" class="icon" aria-hidden="true"></i> Experience</span>
+          <h2 class="section-title" id="experience-heading">Professional Experience</h2>
+          <p class="section-subtitle">Reverse chronological history of cloud infrastructure, CI/CD, and observability work.</p>
+        </div>
+        <ol class="timeline">
+          <li class="timeline-item" data-reveal>
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <article class="card card--hoverable">
+              <header class="timeline-header">
+                <div>
+                  <div class="timeline-role-row">
+                    <h3 class="timeline-role">DevOps Intern</h3>
+                    <span class="badge badge--accent">Current</span>
+                  </div>
+                  <p class="timeline-company">
+                    <span>Matfly Solutions Private Limited</span>
+                    <span class="placeholder-tag">[ADD LINK]</span>
+                  </p>
+                  <div class="timeline-meta">
+                    <span class="timeline-meta-item"><i data-lucide="clock" class="icon" aria-hidden="true"></i><span>Internship</span></span>
+                    <span class="timeline-meta-item"><i data-lucide="map-pin" class="icon" aria-hidden="true"></i><span class="placeholder-tag">[ADD LOCATION]</span></span>
+                  </div>
+                </div>
+                <div class="timeline-dates">
+                  <span class="timeline-range">April 2026 &ndash; Present</span>
+                  <span class="timeline-duration" data-start="2026-04">9 mos</span>
+                </div>
+              </header>
+              <ul class="achievement-list">
+                <li>Provisioned AWS infrastructure including EC2, VPC, S3, IAM, ALB, and Route 53 using Terraform across the development environment.</li>
+                <li>Containerized applications using Docker and supported Kubernetes deployments alongside senior engineers.</li>
+                <li>Executed Jenkins CI/CD pipelines and practiced zero-downtime Rolling and Blue-Green deployment strategies.</li>
+                <li>Monitored application and server health using Prometheus and Grafana while maintaining project documentation.</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow"><i data-lucide="folder-git-2" class="icon" aria-hidden="true"></i> Projects</span>
+          <h2 class="section-title" id="projects-heading">Featured Engineering Projects</h2>
+          <p class="section-subtitle">Production-oriented DevSecOps pipelines and modular Linux automation frameworks.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="card card--hoverable project-card" data-reveal>
+            <div class="project-top">
+              <h3 class="project-title">
+                <a href="https://github.com/shubham-gayke/linguistai-devops.git" target="_blank" rel="noopener noreferrer">
+                  LinguistAI: End-to-End DevSecOps Pipeline for MERN Application
+                </a>
+              </h3>
+              <span class="verified-pill"><i data-lucide="check-circle-2" class="icon" aria-hidden="true"></i> Verified Links</span>
+            </div>
+            <p class="project-summary">
+              Automated AWS cloud provisioning, multi-stage containerization, Amazon EKS orchestration, DevSecOps CI/CD, and observability for a MERN stack workload.
+            </p>
+            <ul class="project-bullets">
+              <li>Provisioned AWS infrastructure using Terraform, including EC2, VPC, S3, EKS, ECR, IAM, ALB, DNS, and Secrets Manager.</li>
+              <li>Built production-grade multi-stage Docker images, optimizing build efficiency, image size, and runtime performance.</li>
+              <li>Deployed the MERN application on Amazon EKS using Kubernetes Deployments, Services, Ingress, HPA, and Kustomize.</li>
+              <li>Built GitHub Actions CI/CD pipelines covering automated testing, image builds, Trivy security scans, and deployments.</li>
+              <li>Configured Prometheus and Grafana for monitoring, dashboards, and alerting, and set up rolling updates for zero downtime.</li>
+            </ul>
+            <div class="project-footer">
+              <ul class="chip-list" aria-label="LinguistAI tech stack">
+                <li class="chip">AWS</li><li class="chip">Kubernetes/EKS</li><li class="chip">Docker</li><li class="chip">Terraform</li>
+                <li class="chip">GitHub Actions</li><li class="chip">Prometheus</li><li class="chip">Grafana</li>
+                <li class="chip">SonarCloud</li><li class="chip">Trivy</li><li class="chip">ALB</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://linguist-ai-architecture-4le8.vercel.app/" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">
+                  <i data-lucide="globe" class="icon" aria-hidden="true"></i>
+                  <span>Live Architecture <span class="visually-hidden">for LinguistAI</span></span>
+                  <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+                </a>
+                <a href="https://github.com/shubham-gayke/linguistai-devops.git" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">
+                  <i data-lucide="github" class="icon" aria-hidden="true"></i>
+                  <span>GitHub <span class="visually-hidden">repository for LinguistAI</span></span>
+                  <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--hoverable project-card" data-reveal>
+            <div class="project-top">
+              <h3 class="project-title">
+                <a href="https://github.com/shubham-gayke/devops-workstation.git" target="_blank" rel="noopener noreferrer">
+                  DevOps Workstation: Bash Automation Framework
+                </a>
+              </h3>
+              <span class="verified-pill"><i data-lucide="check-circle-2" class="icon" aria-hidden="true"></i> Verified Link</span>
+            </div>
+            <p class="project-summary">
+              Modular, plugin-style shell automation framework designed for repeatable workstation provisioning across Linux environments.
+            </p>
+            <ul class="project-bullets">
+              <li>Built a modular Bash framework to automate 50+ DevOps tool installations and configurations across Linux environments.</li>
+              <li>Implemented reusable components for bootstrapping, package management, system validation, logging, and utilities.</li>
+              <li>Designed a modular, plugin-style architecture enabling selective tool installation and easy framework extensibility.</li>
+              <li>Implemented shared logging, validation, configuration, and independent verification for highly repeatable deployments.</li>
+            </ul>
+            <div class="project-footer">
+              <ul class="chip-list" aria-label="DevOps Workstation tech stack">
+                <li class="chip">Shell Scripting</li><li class="chip">Automation</li><li class="chip">Linux</li><li class="chip">Git</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/shubham-gayke/devops-workstation.git" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">
+                  <i data-lucide="github" class="icon" aria-hidden="true"></i>
+                  <span>GitHub <span class="visually-hidden">repository for DevOps Workstation</span></span>
+                  <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow"><i data-lucide="graduation-cap" class="icon" aria-hidden="true"></i> Education</span>
+          <h2 class="section-title" id="education-heading">Academic Background</h2>
+          <p class="section-subtitle">Formal computer science and engineering education.</p>
+        </div>
+        <div class="edu-grid">
+          <article class="card card--hoverable" data-reveal>
+            <h3 class="edu-degree">B.Tech in Computer Science Engineering</h3>
+            <p class="edu-score"><i data-lucide="award" class="icon" aria-hidden="true"></i><span>CGPA: 9.1 / 10</span></p>
+            <div class="edu-meta">
+              <span>Institution: <span class="placeholder-tag">[ADD INSTITUTION]</span></span>
+              <span>Dates: <span class="placeholder-tag">[ADD DATES]</span></span>
+            </div>
+          </article>
+          <article class="card card--hoverable" data-reveal>
+            <h3 class="edu-degree">Diploma in Computer Engineering</h3>
+            <p class="edu-score"><i data-lucide="award" class="icon" aria-hidden="true"></i><span>Score: 92.17</span></p>
+            <div class="edu-meta">
+              <span>Institution: <span class="placeholder-tag">[ADD INSTITUTION]</span></span>
+              <span>Dates: <span class="placeholder-tag">[ADD DATES]</span></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="certifications" aria-labelledby="certifications-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow"><i data-lucide="badge-check" class="icon" aria-hidden="true"></i> Certifications &amp; Badges</span>
+          <h2 class="section-title" id="certifications-heading">Verified Credentials</h2>
+          <p class="section-subtitle">Every credential links directly to its verification URL from the resume.</p>
+        </div>
+        <div class="certs-grid">
+          <article class="card card--hoverable cert-card" data-reveal>
+            <div class="cert-header">
+              <h3 class="cert-title">AWS Certified Solutions Architect</h3>
+              <span class="verified-pill"><i data-lucide="shield-check" class="icon" aria-hidden="true"></i> Verified</span>
+            </div>
+            <div class="cert-meta">
+              <span><strong>Issuer:</strong> Amazon Web Services (AWS)</span>
+              <span><strong>Issued:</strong> <span class="placeholder-tag">[ADD DATE]</span></span>
+            </div>
+            <div class="cert-actions">
+              <a href="https://drive.google.com/file/d/1A_Irnrr6pMgqvQRvNkxDs1SlwtARPflS/view" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">
+                <span>Verify Certificate <span class="visually-hidden">for AWS Certified Solutions Architect</span></span>
+                <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card card--hoverable cert-card" data-reveal>
+            <div class="cert-header">
+              <h3 class="cert-title">Oracle Certified DevOps Professional</h3>
+              <span class="verified-pill"><i data-lucide="shield-check" class="icon" aria-hidden="true"></i> Verified</span>
+            </div>
+            <div class="cert-meta">
+              <span><strong>Issuer:</strong> Oracle</span>
+              <span><strong>Issued:</strong> <span class="placeholder-tag">[ADD DATE]</span></span>
+            </div>
+            <div class="cert-actions">
+              <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=D5959B79548455792A7547789EC433509523A61DAE0BFF0B1CF42B6437F7CD44" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">
+                <span>Verify Certificate <span class="visually-hidden">for Oracle Certified DevOps Professional</span></span>
+                <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card card--hoverable cert-card" data-reveal>
+            <div class="cert-header">
+              <h3 class="cert-title">Microsoft Azure Achievement</h3>
+              <span class="verified-pill"><i data-lucide="shield-check" class="icon" aria-hidden="true"></i> Verified</span>
+            </div>
+            <div class="cert-meta">
+              <span><strong>Issuer:</strong> Microsoft Learn</span>
+              <span><strong>Issued:</strong> <span class="placeholder-tag">[ADD DATE]</span></span>
+            </div>
+            <div class="cert-actions">
+              <a href="https://learn.microsoft.com/en-us/users/shubhamgayke-0899/achievements?tab=tab-learning-paths" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">
+                <span>Verify Certificate <span class="visually-hidden">for Microsoft Azure Achievement</span></span>
+                <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card card--hoverable cert-card" data-reveal>
+            <div class="cert-header">
+              <h3 class="cert-title">Google Cloud Platform Badges</h3>
+              <span class="verified-pill"><i data-lucide="shield-check" class="icon" aria-hidden="true"></i> Verified</span>
+            </div>
+            <div class="cert-meta">
+              <span><strong>Issuer:</strong> Google Cloud / Credly</span>
+              <span><strong>Issued:</strong> <span class="placeholder-tag">[ADD DATE]</span></span>
+            </div>
+            <div class="cert-actions">
+              <a href="https://www.credly.com/users/shubham-gayke/badges/credly" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">
+                <span>Verify Certificate <span class="visually-hidden">for Google Cloud Platform Badges</span></span>
+                <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card card--hoverable cert-card" data-reveal>
+            <div class="cert-header">
+              <h3 class="cert-title">SQL (Advanced)</h3>
+              <span class="verified-pill"><i data-lucide="shield-check" class="icon" aria-hidden="true"></i> Verified</span>
+            </div>
+            <div class="cert-meta">
+              <span><strong>Issuer:</strong> HackerRank</span>
+              <span><strong>Issued:</strong> <span class="placeholder-tag">[ADD DATE]</span></span>
+            </div>
+            <div class="cert-actions">
+              <a href="https://www.hackerrank.com/certificates/iframe/3877fd359065" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">
+                <span>Verify Certificate <span class="visually-hidden">for SQL (Advanced)</span></span>
+                <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card card--hoverable cert-card" data-reveal>
+            <div class="cert-header">
+              <h3 class="cert-title">REST API</h3>
+              <span class="verified-pill"><i data-lucide="shield-check" class="icon" aria-hidden="true"></i> Verified</span>
+            </div>
+            <div class="cert-meta">
+              <span><strong>Issuer:</strong> HackerRank</span>
+              <span><strong>Issued:</strong> <span class="placeholder-tag">[ADD DATE]</span></span>
+            </div>
+            <div class="cert-actions">
+              <a href="https://www.hackerrank.com/certificates/iframe/e7ecdbe31b88" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">
+                <span>Verify Certificate <span class="visually-hidden">for REST API</span></span>
+                <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow"><i data-lucide="send" class="icon" aria-hidden="true"></i> Contact</span>
+          <h2 class="section-title" id="contact-heading">Get in Touch</h2>
+          <p class="section-subtitle">Reach out directly via email, phone, or the message composer below.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="card" data-reveal>
+            <h3 style="font-size: 1.15rem; margin-bottom: 1rem;">Direct Channels</h3>
+            <ul class="contact-list">
+              <li class="contact-item">
+                <div class="contact-item-main">
+                  <i data-lucide="mail" class="icon" aria-hidden="true"></i>
+                  <div><span class="contact-label">Email</span><a href="mailto:shubhamgayke9860@gmail.com" class="contact-value">shubhamgayke9860@gmail.com</a></div>
+                </div>
+                <button type="button" class="icon-btn" id="copy-email-btn" aria-label="Copy email address"><i data-lucide="copy" class="icon" aria-hidden="true"></i></button>
+              </li>
+              <li class="contact-item">
+                <div class="contact-item-main">
+                  <i data-lucide="phone" class="icon" aria-hidden="true"></i>
+                  <div><span class="contact-label">Phone</span><a href="tel:+919168469745" class="contact-value">+91 9168469745</a></div>
+                </div>
+              </li>
+              <li class="contact-item">
+                <div class="contact-item-main">
+                  <i data-lucide="map-pin" class="icon" aria-hidden="true"></i>
+                  <div><span class="contact-label">Location</span><span class="contact-value">Pune, Maharashtra</span></div>
+                </div>
+              </li>
+              <li class="contact-item">
+                <div class="contact-item-main">
+                  <i data-lucide="github" class="icon" aria-hidden="true"></i>
+                  <div>
+                    <span class="contact-label">GitHub</span>
+                    <a href="https://github.com/shubham-gayke" class="contact-value" target="_blank" rel="noopener noreferrer">
+                      github.com/shubham-gayke <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="contact-item">
+                <div class="contact-item-main">
+                  <i data-lucide="code-2" class="icon" aria-hidden="true"></i>
+                  <div>
+                    <span class="contact-label">LeetCode</span>
+                    <a href="https://leetcode.com/u/Shubham_Gayke/" class="contact-value" target="_blank" rel="noopener noreferrer">
+                      leetcode.com/u/Shubham_Gayke <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="contact-item">
+                <div class="contact-item-main">
+                  <i data-lucide="linkedin" class="icon" aria-hidden="true"></i>
+                  <div><span class="contact-label">LinkedIn</span><span class="placeholder-tag">[ADD LINK]</span></div>
+                </div>
+              </li>
+            </ul>
+            <div id="copy-status" class="form-status form-status--success" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="card" data-reveal>
+            <h3 id="contact-form-heading" style="font-size: 1.15rem; margin-bottom: 1rem;">Send a Message</h3>
+            <form id="contact-form" aria-labelledby="contact-form-heading" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="sender-name">Your Name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input class="form-control" type="text" id="sender-name" name="name" autocomplete="name" required aria-describedby="sender-name-error">
+                <span class="field-error" id="sender-name-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sender-email">Your Email <span class="required-mark" aria-hidden="true">*</span></label>
+                <input class="form-control" type="email" id="sender-email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required aria-describedby="sender-email-error">
+                <span class="field-error" id="sender-email-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="message-subject">Subject <span class="required-mark" aria-hidden="true">*</span></label>
+                <input class="form-control" type="text" id="message-subject" name="subject" required aria-describedby="message-subject-error">
+                <span class="field-error" id="message-subject-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="message-body">Message <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea class="form-control" id="message-body" name="message" required minlength="10" aria-describedby="message-body-error"></textarea>
+                <span class="field-error" id="message-body-error"></span>
+              </div>
+              <button type="submit" class="btn btn--primary">
+                <i data-lucide="mail" class="icon" aria-hidden="true"></i>
+                <span>Compose Email</span>
+              </button>
+              <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin-bottom: 0;">&copy; <span id="footer-year">2026</span> Shubham Gayke. Built as a single-file portfolio.</p>
+      <div class="footer-links">
+        <a href="#hero">Back to top</a>
+        <a href="https://github.com/shubham-gayke" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://leetcode.com/u/Shubham_Gayke/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <a href="mailto:shubhamgayke9860@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function initIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initIcons);
+      else initIcons();
+
+      // Light / Dark two-state override toggle
+      const metaScheme = document.querySelector('meta[name="color-scheme"]');
+      const themeBtn = document.getElementById("theme-toggle");
+      const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
+      const getStored = () => { try { const v = localStorage.getItem("color-scheme"); return v === "light" || v === "dark" ? v : null; } catch (_) { return null; } };
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const current = getStored() ?? (darkMQ.matches ? "dark" : "light");
+          const target = current === "dark" ? "light" : "dark";
+          const os = darkMQ.matches ? "dark" : "light";
+          if (target === os) {
+            try { localStorage.removeItem("color-scheme"); } catch (_) {}
+            metaScheme.content = "light dark";
+          } else {
+            try { localStorage.setItem("color-scheme", target); } catch (_) {}
+            metaScheme.content = target;
+          }
+        });
+      }
+      window.addEventListener("storage", (e) => {
+        if (e.key === "color-scheme") metaScheme.content = e.newValue === "light" || e.newValue === "dark" ? e.newValue : "light dark";
+      });
+
+      // Sticky header shadow & mobile drawer
+      const header = document.getElementById("top-header");
+      const menuBtn = document.getElementById("menu-toggle");
+      const drawer = document.getElementById("mobile-drawer");
+      const syncHeader = () => header && header.classList.toggle("is-scrolled", window.scrollY > 12);
+      window.addEventListener("scroll", syncHeader, { passive: true });
+      syncHeader();
+
+      const setDrawer = (open) => {
+        if (!menuBtn || !drawer) return;
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+        drawer.hidden = !open;
+        drawer.classList.toggle("is-open", open);
+      };
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener("click", () => setDrawer(menuBtn.getAttribute("aria-expanded") !== "true"));
+        drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") { setDrawer(false); menuBtn.focus(); }
+        });
+      }
+
+      // Active section highlight
+      const navLinks = Array.from(document.querySelectorAll("#desktop-nav a, #mobile-drawer a"));
+      const sections = Array.from(document.querySelectorAll("main > section[id]"));
+      if ("IntersectionObserver" in window && sections.length) {
+        const navObs = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              navLinks.forEach((a) => a.getAttribute("href") === `#${entry.target.id}` ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"));
+            }
+          }
+        }, { rootMargin: "-30% 0px -60% 0px" });
+        sections.forEach((s) => navObs.observe(s));
+      }
+
+      // Scroll reveal respecting reduced motion
+      const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+      if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window && revealEls.length) {
+        document.documentElement.classList.add("js-reveal");
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        revealEls.forEach((el) => el.classList.add(el.getBoundingClientRect().top > vh * 0.92 ? "reveal-pending" : "reveal-visible"));
+        const revObs = new IntersectionObserver((entries, obs) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove("reveal-pending");
+              entry.target.classList.add("reveal-visible");
+              obs.unobserve(entry.target);
+            }
+          }
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        revealEls.forEach((el) => el.classList.contains("reveal-pending") && revObs.observe(el));
+      }
+
+      // Dynamic duration for current role
+      document.querySelectorAll(".timeline-duration[data-start]").forEach((el) => {
+        const [y, m] = (el.dataset.start || "").split("-").map(Number);
+        if (!y || !m) return;
+        const now = new Date();
+        const total = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m) + 1;
+        if (total <= 0) return;
+        const yrs = Math.floor(total / 12), mos = total % 12;
+        el.textContent = [yrs ? `${yrs} ${yrs === 1 ? "yr" : "yrs"}` : "", mos ? `${mos} ${mos === 1 ? "mo" : "mos"}` : ""].filter(Boolean).join(" ") || "1 mo";
+      });
+
+      // Resume placeholder & copy email
+      const dlBtn = document.getElementById("download-resume-btn");
+      const dlNote = document.getElementById("resume-btn-feedback");
+      if (dlBtn && dlNote) {
+        dlBtn.addEventListener("click", () => {
+          dlNote.textContent = "Resume download link is currently a placeholder ([ADD LINK]). Add your hosted resume PDF URL to activate direct download.";
+        });
+      }
+
+      const copyBtn = document.getElementById("copy-email-btn");
+      const copyStatus = document.getElementById("copy-status");
+      if (copyBtn && copyStatus) {
+        copyBtn.addEventListener("click", async () => {
+          const email = "shubhamgayke9860@gmail.com";
+          try { await navigator.clipboard.writeText(email); copyStatus.textContent = "Email address copied to clipboard: " + email; }
+          catch (_) { copyStatus.textContent = "Email: " + email; }
+        });
+      }
+
+      // Contact form validation + mailto composer
+      const form = document.getElementById("contact-form");
+      const status = document.getElementById("form-status");
+      if (form) {
+        const fields = Array.from(form.querySelectorAll(".form-control"));
+        const msgFor = (f) => f.validity.valueMissing ? "This field is required." : (f.type === "email" && f.validity.typeMismatch) ? "Please enter a valid email address." : f.validity.tooShort ? `Please enter at least ${f.minLength} characters.` : "";
+        const validate = (f) => {
+          const err = document.getElementById(f.getAttribute("aria-describedby") || "");
+          const msg = msgFor(f);
+          if (msg) { f.setAttribute("aria-invalid", "true"); if (err) err.textContent = msg; return false; }
+          f.removeAttribute("aria-invalid"); if (err) err.textContent = ""; return true;
+        };
+        fields.forEach((f) => {
+          f.dataset.interacted = "false";
+          f.addEventListener("blur", () => { if (f.value.trim() !== "" || f.dataset.interacted === "true") validate(f); });
+          f.addEventListener("input", () => { f.dataset.interacted = "true"; if (f.getAttribute("aria-invalid") === "true") validate(f); });
+        });
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          let firstBad = null;
+          fields.forEach((f) => { f.dataset.interacted = "true"; if (!validate(f) && !firstBad) firstBad = f; });
+          if (firstBad) {
+            firstBad.focus();
+            if (status) { status.className = "form-status form-status--info"; status.textContent = "Please fix the highlighted fields before continuing."; }
+            return;
+          }
+          const d = new FormData(form);
+          const body = `Hi Shubham,\n\n${String(d.get("message") || "").trim()}\n\nFrom: ${String(d.get("name") || "").trim()} (${String(d.get("email") || "").trim()})`;
+          if (status) { status.className = "form-status form-status--success"; status.textContent = "Opening your email client with the pre-filled message to shubhamgayke9860@gmail.com."; }
+          window.location.href = `mailto:shubhamgayke9860@gmail.com?subject=${encodeURIComponent(String(d.get("subject") || "").trim())}&body=${encodeURIComponent(body)}`;
+        });
+      }
+
+      const fy = document.getElementById("footer-year");
+      if (fy) fy.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
